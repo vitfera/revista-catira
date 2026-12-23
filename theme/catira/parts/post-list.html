@@ -1,0 +1,23 @@
+<!-- wp:query {"query":{"inherit":true},"className":"catira-feed"} -->
+<div class="wp-block-query catira-feed">
+	<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+		<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","sizeSlug":"large"} /-->
+		<!-- wp:post-terms {"term":"category","className":"catira-meta"} /-->
+		<!-- wp:post-title {"isLink":true,"level":2} /-->
+		<!-- wp:post-date {"className":"catira-meta"} /-->
+		<!-- wp:post-excerpt {"excerptLength":28} /-->
+	<!-- /wp:post-template -->
+
+	<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
+		<!-- wp:query-pagination-previous {"label":"Anteriores"} /-->
+		<!-- wp:query-pagination-numbers /-->
+		<!-- wp:query-pagination-next {"label":"Próximas"} /-->
+	<!-- /wp:query-pagination -->
+
+	<!-- wp:query-no-results -->
+		<!-- wp:paragraph -->
+		<p>Nenhuma publicação encontrada.</p>
+		<!-- /wp:paragraph -->
+	<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->

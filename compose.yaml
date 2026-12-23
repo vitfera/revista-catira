@@ -1,0 +1,67 @@
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: catira-local-db
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:3022:80'
+    environment: &wordpress_environment
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: catira-local-db
+      WORDPRESS_CONFIG_EXTRA: define('WP_ENVIRONMENT_TYPE', 'local');
+    volumes: &wordpress_volumes
+      - wordpress_data:/var/www/html
+      - ./theme/catira:/var/www/html/wp-content/themes/catira:ro
+    healthcheck:
+      test: [CMD, php, -r, 'exit(@fsockopen("127.0.0.1", 80) ? 0 : 1);']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  setup:
+    image: wordpress:cli-php8.3
+    user: '33:33'
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    environment:
+      <<: *wordpress_environment
+      HOME: /tmp
+    volumes: *wordpress_volumes
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - |
+        if ! wp core is-installed --url=http://localhost:3022; then
+          wp core install --url=http://localhost:3022 --title=Catira \
+            --admin_user=catira --admin_email=admin@catira.test --locale=pt_BR --skip-email
+          wp rewrite structure '/%postname%/'
+          wp language core install pt_BR --activate ||
+            printf '%s\n' 'Não foi possível baixar a tradução pt_BR.' >&2
+        fi
+        if ! wp theme is-active catira; then
+          wp theme activate catira
+        fi
+
+volumes:
+  db_data:
+  wordpress_data:

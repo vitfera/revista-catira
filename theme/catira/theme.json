@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": true,
+    "layout": {
+      "contentSize": "42rem",
+      "wideSize": "72rem"
+    },
+    "color": {
+      "defaultGradients": false,
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "paper", "name": "Papel", "color": "#f8f4e9" },
+        { "slug": "ink", "name": "Tinta", "color": "#251e1a" },
+        { "slug": "rust", "name": "Terracota", "color": "#983827" },
+        { "slug": "muted", "name": "Cinza quente", "color": "#665951" },
+        { "slug": "rule", "name": "Linha", "color": "#cec0ae" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        { "slug": "text", "name": "Sem serifa", "fontFamily": "system-ui, sans-serif" },
+        { "slug": "editorial", "name": "Serifa editorial", "fontFamily": "Georgia, 'Times New Roman', serif" }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|paper",
+      "text": "var:preset|color|ink"
+    },
+    "spacing": {
+      "blockGap": "1.25rem",
+      "padding": {
+        "left": "clamp(1.125rem, 4vw, 3.5rem)",
+        "right": "clamp(1.125rem, 4vw, 3.5rem)"
+      }
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|text",
+      "fontSize": "1rem",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|editorial",
+          "fontWeight": "700",
+          "letterSpacing": "-0.035em",
+          "lineHeight": "1.06"
+        }
+      },
+      "h1": {
+        "typography": { "fontSize": "clamp(2.5rem, 6vw, 5rem)" }
+      },
+      "h2": {
+        "typography": { "fontSize": "clamp(1.625rem, 3vw, 2.375rem)" }
+      },
+      "link": {
+        "color": { "text": "var:preset|color|rust" }
+      }
+    }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Cabeçalho", "area": "header" },
+    { "name": "footer", "title": "Rodapé", "area": "footer" },
+    { "name": "post-list", "title": "Lista de publicações", "area": "uncategorized" }
+  ]
+}

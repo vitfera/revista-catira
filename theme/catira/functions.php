@@ -17,3 +17,13 @@ add_action( 'wp_enqueue_scripts', static function () {
 		(string) filemtime( $stylesheet )
 	);
 } );
+
+add_filter( 'render_block_core/post-excerpt', static function ( $content, $block, $instance ) {
+	$classes = explode( ' ', $block['attrs']['className'] ?? '' );
+
+	if ( in_array( 'catira-article-deck', $classes, true ) && ! has_excerpt( $instance->context['postId'] ?? 0 ) ) {
+		return '';
+	}
+
+	return $content;
+}, 10, 3 );

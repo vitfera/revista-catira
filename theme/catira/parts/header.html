@@ -1,10 +1,23 @@
 <!-- wp:group {"className":"catira-masthead","layout":{"type":"constrained"}} -->
 <div class="wp-block-group catira-masthead">
-	<!-- wp:group {"align":"wide","className":"catira-masthead-row","layout":{"type":"flex","justifyContent":"space-between","verticalAlignment":"bottom","flexWrap":"wrap"}} -->
+	<!-- wp:group {"align":"wide","className":"catira-masthead-row","layout":{"type":"default"}} -->
 	<div class="wp-block-group alignwide catira-masthead-row">
-		<!-- wp:site-title {"level":0} /-->
-		<!-- wp:search {"label":"Buscar na revista","showLabel":false,"placeholder":"Buscar","buttonText":"Buscar","buttonPosition":"button-inside","buttonUseIcon":true} /-->
+		<!-- wp:group {"className":"catira-brand","layout":{"type":"default"}} -->
+		<div class="wp-block-group catira-brand">
+			<!-- wp:site-title {"level":0} /-->
+			<!-- wp:paragraph {"className":"catira-masthead-description"} -->
+			<p class="catira-masthead-description">Revista de cultura goiana</p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:group -->
+		<!-- wp:search {"label":"Buscar na Catira","showLabel":false,"placeholder":"Buscar","buttonText":"Buscar","buttonPosition":"button-inside","buttonUseIcon":true} /-->
 	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"tagName":"nav","align":"wide","className":"catira-section-nav","layout":{"type":"default"}} -->
+	<nav class="wp-block-group alignwide catira-section-nav">
+		<!-- wp:categories {"showOnlyTopLevel":true,"showLabel":false} /-->
+	</nav>
 	<!-- /wp:group -->
 </div>
 <!-- /wp:group -->

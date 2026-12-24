@@ -1,11 +1,15 @@
 <!-- wp:query {"query":{"inherit":true},"className":"catira-feed"} -->
 <div class="wp-block-query catira-feed">
-	<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+	<!-- wp:post-template -->
 		<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","sizeSlug":"large"} /-->
-		<!-- wp:post-terms {"term":"category","className":"catira-meta"} /-->
-		<!-- wp:post-title {"isLink":true,"level":2} /-->
-		<!-- wp:post-date {"className":"catira-meta"} /-->
-		<!-- wp:post-excerpt {"excerptLength":28} /-->
+		<!-- wp:group {"className":"catira-card-copy","layout":{"type":"default"}} -->
+		<div class="wp-block-group catira-card-copy">
+			<!-- wp:post-terms {"term":"category","className":"catira-kicker"} /-->
+			<!-- wp:post-title {"isLink":true,"level":2} /-->
+			<!-- wp:post-excerpt {"excerptLength":28} /-->
+			<!-- wp:post-date {"format":"j \\d\\e F \\d\\e Y","className":"catira-meta"} /-->
+		</div>
+		<!-- /wp:group -->
 	<!-- /wp:post-template -->
 
 	<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->

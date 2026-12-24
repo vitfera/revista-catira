@@ -6,23 +6,52 @@
     "useRootPaddingAwareAlignments": true,
     "layout": {
       "contentSize": "42rem",
-      "wideSize": "72rem"
+      "wideSize": "76rem"
     },
     "color": {
       "defaultGradients": false,
       "defaultPalette": false,
       "palette": [
-        { "slug": "paper", "name": "Papel", "color": "#f8f4e9" },
-        { "slug": "ink", "name": "Tinta", "color": "#251e1a" },
-        { "slug": "rust", "name": "Terracota", "color": "#983827" },
-        { "slug": "muted", "name": "Cinza quente", "color": "#665951" },
-        { "slug": "rule", "name": "Linha", "color": "#cec0ae" }
+        { "slug": "paper", "name": "Papel", "color": "#f7f2e7" },
+        { "slug": "ink", "name": "Tinta", "color": "#24251e" },
+        { "slug": "rust", "name": "Terracota", "color": "#963c28" },
+        { "slug": "muted", "name": "Cinza quente", "color": "#615d51" },
+        { "slug": "rule", "name": "Linha", "color": "#c9bfab" },
+        { "slug": "forest", "name": "Verde escuro", "color": "#2a382c" },
+        { "slug": "clay", "name": "Argila clara", "color": "#f0b397" }
       ]
     },
     "typography": {
       "fontFamilies": [
-        { "slug": "text", "name": "Sem serifa", "fontFamily": "system-ui, sans-serif" },
-        { "slug": "editorial", "name": "Serifa editorial", "fontFamily": "Georgia, 'Times New Roman', serif" }
+        {
+          "slug": "text",
+          "name": "Source Sans 3",
+          "fontFamily": "'Source Sans 3', system-ui, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Source Sans 3",
+              "fontStyle": "normal",
+              "fontWeight": "200 900",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/source-sans-3.woff2"]
+            }
+          ]
+        },
+        {
+          "slug": "editorial",
+          "name": "Fraunces",
+          "fontFamily": "Fraunces, Georgia, serif",
+          "fontFace": [
+            {
+              "fontFamily": "Fraunces",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/fraunces.woff2"]
+            }
+          ]
+        },
+        { "slug": "reading", "name": "Georgia", "fontFamily": "Georgia, 'Times New Roman', serif" }
       ]
     }
   },
@@ -47,16 +76,16 @@
       "heading": {
         "typography": {
           "fontFamily": "var:preset|font-family|editorial",
-          "fontWeight": "700",
-          "letterSpacing": "-0.035em",
+          "fontWeight": "650",
+          "letterSpacing": "-0.04em",
           "lineHeight": "1.06"
         }
       },
       "h1": {
-        "typography": { "fontSize": "clamp(2.5rem, 6vw, 5rem)" }
+        "typography": { "fontSize": "clamp(2.5rem, 6vw, 4.75rem)" }
       },
       "h2": {
-        "typography": { "fontSize": "clamp(1.625rem, 3vw, 2.375rem)" }
+        "typography": { "fontSize": "clamp(1.625rem, 2vw, 2rem)" }
       },
       "link": {
         "color": { "text": "var:preset|color|rust" }

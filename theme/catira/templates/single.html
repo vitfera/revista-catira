@@ -4,17 +4,22 @@
 <main class="wp-block-group catira-main">
 	<!-- wp:group {"tagName":"article","align":"wide","className":"catira-article","layout":{"type":"constrained"}} -->
 	<article class="wp-block-group alignwide catira-article">
-		<!-- wp:post-terms {"term":"category","className":"catira-meta"} /-->
-		<!-- wp:post-title {"level":1} /-->
-		<!-- wp:group {"className":"catira-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
-		<div class="wp-block-group catira-meta">
-			<!-- wp:post-author-name /-->
-			<!-- wp:post-date /-->
+		<!-- wp:group {"className":"catira-article-heading","layout":{"type":"default"}} -->
+		<div class="wp-block-group catira-article-heading">
+			<!-- wp:post-terms {"term":"category","className":"catira-kicker"} /-->
+			<!-- wp:post-title {"level":1} /-->
+			<!-- wp:post-excerpt {"className":"catira-article-deck"} /-->
+			<!-- wp:group {"className":"catira-meta catira-byline","layout":{"type":"flex","flexWrap":"wrap"}} -->
+			<div class="wp-block-group catira-meta catira-byline">
+				<!-- wp:post-author-name /-->
+				<!-- wp:post-date {"format":"j \\d\\e F \\d\\e Y"} /-->
+			</div>
+			<!-- /wp:group -->
 		</div>
 		<!-- /wp:group -->
-		<!-- wp:post-featured-image {"align":"wide","sizeSlug":"large"} /-->
+		<!-- wp:post-featured-image {"align":"wide","sizeSlug":"full"} /-->
 		<!-- wp:post-content {"align":"full","layout":{"type":"constrained"}} /-->
-		<!-- wp:post-terms {"term":"post_tag","className":"catira-meta"} /-->
+		<!-- wp:post-terms {"term":"post_tag","className":"catira-meta catira-article-tags"} /-->
 	</article>
 	<!-- /wp:group -->
 </main>

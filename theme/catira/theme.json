@@ -12,13 +12,14 @@
       "defaultGradients": false,
       "defaultPalette": false,
       "palette": [
-        { "slug": "paper", "name": "Papel", "color": "#f7f2e7" },
-        { "slug": "ink", "name": "Tinta", "color": "#24251e" },
-        { "slug": "rust", "name": "Terracota", "color": "#963c28" },
-        { "slug": "muted", "name": "Cinza quente", "color": "#615d51" },
-        { "slug": "rule", "name": "Linha", "color": "#c9bfab" },
-        { "slug": "forest", "name": "Verde escuro", "color": "#2a382c" },
-        { "slug": "clay", "name": "Argila clara", "color": "#f0b397" }
+        { "slug": "paper", "name": "Papel", "color": "#f8f4ee" },
+        { "slug": "ink", "name": "Tinta", "color": "#221e1f" },
+        { "slug": "orange", "name": "Laranja Catira", "color": "#f26b20" },
+        { "slug": "clay", "name": "Terra", "color": "#cd8b5d" },
+        { "slug": "salmon", "name": "Salmão", "color": "#d68b75" },
+        { "slug": "rust", "name": "Laranja escuro", "color": "#9b3508" },
+        { "slug": "muted", "name": "Cinza quente", "color": "#625851" },
+        { "slug": "rule", "name": "Linha", "color": "#d9c9bf" }
       ]
     },
     "typography": {

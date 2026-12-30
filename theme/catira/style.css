@@ -1,7 +1,7 @@
 /*
 Theme Name: Catira
 Description: Tema de blocos para a revista Catira.
-Version: 0.2.0
+Version: 0.3.0
 Requires at least: 6.6
 Requires PHP: 7.4
 Text Domain: catira
@@ -24,7 +24,7 @@ Text Domain: catira
 }
 
 .catira-masthead {
-	border-block-start: 0.375rem solid var(--wp--preset--color--rust);
+	border-block-start: 0.375rem solid var(--wp--preset--color--orange);
 }
 
 .catira-masthead-row {
@@ -37,14 +37,21 @@ Text Domain: catira
 	padding-block: clamp(1.25rem, 3vw, 2rem);
 }
 
-.catira-brand .wp-block-site-title {
-	font-family: var(--wp--preset--font-family--editorial);
-	font-size: clamp(3.375rem, 7.5vw, 6rem);
-	font-weight: 750;
-	letter-spacing: -0.08em;
-	line-height: 0.88;
+.catira-logo {
 	margin: 0;
-	overflow-wrap: anywhere;
+	max-width: 100%;
+	width: clamp(8.5rem, 24vw, 18rem);
+}
+
+.catira-logo a,
+.catira-logo img {
+	display: block;
+}
+
+.catira-logo img {
+	aspect-ratio: auto 955 / 334;
+	height: auto;
+	width: 100%;
 }
 
 .catira-brand .catira-masthead-description {
@@ -54,16 +61,9 @@ Text Domain: catira
 	margin: 0.6rem 0 0;
 }
 
-.catira-brand .wp-block-site-title a,
-.catira-footer .wp-block-site-title a,
 .catira-feed .wp-block-post-title a {
 	color: inherit;
 	text-decoration: none;
-}
-
-.catira-brand .wp-block-site-title a:hover,
-.catira-footer .wp-block-site-title a:hover {
-	color: var(--wp--preset--color--rust);
 }
 
 .catira-masthead-row > .wp-block-search {
@@ -232,9 +232,9 @@ Text Domain: catira
 }
 
 body:not(.paged) .catira-home .wp-block-post-template > .wp-block-post:first-child {
-	background: var(--wp--preset--color--forest);
+	background: var(--wp--preset--color--orange);
 	border: 0;
-	color: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
 	display: grid;
 	grid-column: 1 / -1;
 	grid-template-columns: minmax(0, 1fr);
@@ -252,14 +252,13 @@ body:not(.paged) .catira-home .wp-block-post-template > .wp-block-post:first-chi
 }
 
 body:not(.paged) .catira-home .wp-block-post-template > .wp-block-post:first-child .catira-kicker {
-	color: var(--wp--preset--color--clay);
+	color: inherit;
 }
 
 body:not(.paged) .catira-home .wp-block-post-template > .wp-block-post:first-child .wp-block-post-title {
-	font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+	font-size: clamp(2.5rem, 4vw, 4rem);
 	letter-spacing: -0.045em;
 	margin-block: 0.65rem 0.875rem;
-	text-wrap: balance;
 }
 
 body:not(.paged) .catira-home .wp-block-post-template > .wp-block-post:first-child .wp-block-post-excerpt {
@@ -273,7 +272,7 @@ body:not(.paged) .catira-home .wp-block-post-template > .wp-block-post:first-chi
 }
 
 body:not(.paged) .catira-home .wp-block-post-template > .wp-block-post:first-child a:focus-visible {
-	outline-color: var(--wp--preset--color--clay);
+	outline-color: var(--wp--preset--color--ink);
 }
 
 .catira-meta {
@@ -327,17 +326,16 @@ body:not(.paged) .catira-home .wp-block-post-template > .wp-block-post:first-chi
 	padding-block-start: 1.25rem;
 }
 
-.catira-footer-row {
-	border-block-start: 1px solid var(--wp--preset--color--ink);
-	padding-block: 1.5rem 2.5rem;
+.catira-footer {
+	background: var(--wp--preset--color--clay);
 }
 
-.catira-footer .wp-block-site-title {
-	font-family: var(--wp--preset--font-family--editorial);
-	font-size: 2rem;
-	font-weight: 750;
-	letter-spacing: -0.065em;
-	margin: 0;
+.catira-footer-row {
+	padding-block: 1.75rem;
+}
+
+.catira-footer .catira-logo {
+	width: 8.5rem;
 }
 
 @media (max-width: 30rem) {
@@ -356,7 +354,7 @@ body:not(.paged) .catira-home .wp-block-post-template > .wp-block-post:first-chi
 	}
 
 	body:not(.paged) .catira-home .wp-block-post-template > .wp-block-post:first-child .wp-block-post-title {
-		font-size: clamp(2.125rem, 9.5vw, 2.5rem);
+		font-size: clamp(2rem, 9vw, 2.375rem);
 	}
 }
 

@@ -22,7 +22,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - '127.0.0.1:3022:80'
+      - '${CATIRA_HTTP_BIND:-127.0.0.1}:${CATIRA_HTTP_PORT:-3022}:80'
     environment: &wordpress_environment
       WORDPRESS_DB_HOST: db
       WORDPRESS_DB_NAME: wordpress
@@ -51,8 +51,8 @@ services:
     entrypoint: [/bin/sh, -ec]
     command:
       - |
-        if ! wp core is-installed --url=http://localhost:3022; then
-          wp core install --url=http://localhost:3022 --title=Catira \
+        if ! wp core is-installed --url=http://localhost:${CATIRA_HTTP_PORT:-3022}; then
+          wp core install --url=http://localhost:${CATIRA_HTTP_PORT:-3022} --title=Catira \
             --admin_user=catira --admin_email=admin@catira.test --locale=pt_BR --skip-email
           wp rewrite structure '/%postname%/'
           wp language core install pt_BR --activate ||

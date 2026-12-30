@@ -1,0 +1,40 @@
+name: revista-catira-stg
+
+services:
+  db:
+    environment:
+      MARIADB_PASSWORD: "${CATIRA_STG_DB_PASSWORD:?Defina CATIRA_STG_DB_PASSWORD no arquivo .env.stg}"
+    volumes:
+      - type: bind
+        source: "${CATIRA_STG_DATA_DIR:-./staging-data}/database.sql.gz"
+        target: /docker-entrypoint-initdb.d/10-catira.sql.gz
+        read_only: true
+        bind:
+          create_host_path: false
+
+  wordpress:
+    environment: &staging_wordpress
+      WORDPRESS_DB_PASSWORD: "${CATIRA_STG_DB_PASSWORD:?Defina CATIRA_STG_DB_PASSWORD no arquivo .env.stg}"
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE', 'staging');
+
+  setup:
+    environment:
+      <<: *staging_wordpress
+      CATIRA_STG_URL: "${CATIRA_STG_URL:?Defina CATIRA_STG_URL no arquivo .env.stg}"
+    volumes:
+      - ./scripts/setup-staging.sh:/seed/setup-staging.sh:ro
+      - type: bind
+        source: "${CATIRA_STG_DATA_DIR:-./staging-data}/wp-content.tar.gz"
+        target: /seed/wp-content.tar.gz
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CATIRA_STG_DATA_DIR:-./staging-data}/source-url.txt"
+        target: /seed/source-url.txt
+        read_only: true
+        bind:
+          create_host_path: false
+    entrypoint: [/bin/sh, /seed/setup-staging.sh]
+    command: []
